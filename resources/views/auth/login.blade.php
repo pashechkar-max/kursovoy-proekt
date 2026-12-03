@@ -40,6 +40,7 @@
                            name="email"
                            placeholder="alex@gmail.com"
                            value="{{ old('email', 'hello.alex@gmail.com') }}"
+                           maxlength="255"
                            required
                            autofocus>
                     @error('email')
@@ -57,6 +58,8 @@
                                name="password"
                                placeholder="••••••••"
                                value="password123"
+                               minlength="6"
+                               maxlength="255"
                                required>
                         <button type="button" class="auth-eye-btn" onclick="const p = document.getElementById('authPassInput'); p.type = p.type === 'password' ? 'text' : 'password';" aria-label="Показать пароль">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

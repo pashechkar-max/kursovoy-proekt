@@ -18,7 +18,7 @@
             <form class="flights-search-bar" action="{{ route('flights.index') }}" method="GET">
                 <div class="search-input-col">
                     <label class="form-label" for="fromCity">Откуда</label>
-                    <input type="text" id="fromCity" name="from" class="form-control" value="{{ $departureCity ?? '' }}" placeholder="Город вылета" list="depList">
+                    <input type="text" id="fromCity" name="from" class="form-control" value="{{ $departureCity ?? '' }}" placeholder="Город вылета" list="depList" maxlength="100">
                     <datalist id="depList">
                         @foreach($departureCities as $dCity)
                             <option value="{{ $dCity }}"></option>
@@ -28,7 +28,7 @@
 
                 <div class="search-input-col">
                     <label class="form-label" for="toCity">Куда</label>
-                    <input type="text" id="toCity" name="to" class="form-control" value="{{ $arrivalCity ?? '' }}" placeholder="Город прибытия" list="arrList">
+                    <input type="text" id="toCity" name="to" class="form-control" value="{{ $arrivalCity ?? '' }}" placeholder="Город прибытия" list="arrList" maxlength="100">
                     <datalist id="arrList">
                         @foreach($arrivalCities as $aCity)
                             <option value="{{ $aCity }}"></option>
@@ -262,11 +262,11 @@
                         </div>
                         <div>
                             <label class="pet-field-label">Кличка питомца</label>
-                            <input type="text" name="pet_name" id="petName" class="form-control pet-field-control" placeholder="Например: Арчи" form="bookingForm">
+                            <input type="text" name="pet_name" id="petName" class="form-control pet-field-control" placeholder="Например: Арчи" maxlength="100" form="bookingForm">
                         </div>
                         <div>
                             <label class="pet-field-label">Порода (необязательно)</label>
-                            <input type="text" name="pet_breed" id="petBreed" class="form-control pet-field-control" placeholder="Например: Корги" form="bookingForm">
+                            <input type="text" name="pet_breed" id="petBreed" class="form-control pet-field-control" placeholder="Например: Корги" maxlength="100" form="bookingForm">
                         </div>
                         <div>
                             <label class="pet-field-label">Вес с переноской (кг)</label>
@@ -274,7 +274,7 @@
                         </div>
                         <div>
                             <label class="pet-field-label">№ ветпаспорта / чип</label>
-                            <input type="text" name="pet_vet_passport_number" id="petVetPassport" class="form-control pet-field-control" placeholder="Серия, номер или чип" form="bookingForm">
+                            <input type="text" name="pet_vet_passport_number" id="petVetPassport" class="form-control pet-field-control" placeholder="Серия, номер или чип" maxlength="50" form="bookingForm">
                         </div>
                     </div>
 

@@ -307,16 +307,7 @@ class BookingController extends Controller
 
     public function downloadReceipt(Booking $booking)
     {
-        $user = Auth::user();
-
-        if ($booking->user_id !== $user->id && !$user->isAdmin()) {
-            abort(403, 'Вы можете скачивать квитанции только собственных бронирований.');
-        }
-
-        $booking->load(['flight', 'seat', 'user']);
-
-        $pdf = Pdf::loadView('receipts.pdf', compact('booking'))
-                  ->setPaper('a4', 'portrait');
+        $pdf = $this->prepareReceiptPdf($booking, 'Вы можете скачивать квитанции только собственных бронирований.');
 
         $fileName = "receipt_{$booking->booking_number}.pdf";
         $directory = 'receipts';
@@ -340,17 +331,22 @@ class BookingController extends Controller
 
     public function viewReceipt(Booking $booking)
     {
+        $pdf = $this->prepareReceiptPdf($booking, 'Вы можете просматривать квитанции только собственных бронирований.');
+
+        return $pdf->stream("Aether_Airways_{$booking->booking_number}.pdf");
+    }
+
+    private function prepareReceiptPdf(Booking $booking, string $forbiddenMessage)
+    {
         $user = Auth::user();
 
         if ($booking->user_id !== $user->id && !$user->isAdmin()) {
-            abort(403, 'Вы можете просматривать квитанции только собственных бронирований.');
+            abort(403, $forbiddenMessage);
         }
 
         $booking->load(['flight', 'seat', 'user']);
 
-        $pdf = Pdf::loadView('receipts.pdf', compact('booking'))
-                  ->setPaper('a4', 'portrait');
-
-        return $pdf->stream("Aether_Airways_{$booking->booking_number}.pdf");
+        return Pdf::loadView('receipts.pdf', compact('booking'))
+            ->setPaper('a4', 'portrait');
     }
 }

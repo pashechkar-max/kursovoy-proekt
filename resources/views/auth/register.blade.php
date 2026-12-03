@@ -53,6 +53,7 @@
                                value="{{ old('first_name') }}"
                                required
                                minlength="2"
+                               maxlength="100"
                                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
                                autofocus>
                         @error('first_name')
@@ -71,6 +72,7 @@
                                value="{{ old('last_name') }}"
                                required
                                minlength="2"
+                               maxlength="100"
                                pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$">
                         @error('last_name')
                             <span class="field-validation-error">{{ $message }}</span>
@@ -87,6 +89,7 @@
                            name="email"
                            placeholder="alex@gmail.com"
                            value="{{ old('email') }}"
+                           maxlength="255"
                            required>
                     @error('email')
                         <span class="field-validation-error">{{ $message }}</span>
@@ -103,7 +106,8 @@
                                name="password"
                                placeholder="••••••••"
                                required
-                               minlength="8">
+                               minlength="8"
+                               maxlength="255">
                         @error('password')
                             <span class="field-validation-error">{{ $message }}</span>
                         @enderror
@@ -118,7 +122,8 @@
                                name="password_confirmation"
                                placeholder="••••••••"
                                required
-                               minlength="8">
+                               minlength="8"
+                               maxlength="255">
                         @error('password_confirmation')
                             <span class="field-validation-error">{{ $message }}</span>
                         @enderror

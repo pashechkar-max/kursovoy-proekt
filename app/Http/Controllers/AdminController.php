@@ -6,11 +6,9 @@ use App\Models\Flight;
 use App\Models\Booking;
 use App\Models\User;
 use App\Models\MileTransaction;
-use App\Models\SpecialOffer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Carbon\Carbon;
 
 class AdminController extends Controller
 {
@@ -98,21 +96,7 @@ class AdminController extends Controller
 
     public function storeUser(Request $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'surname' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
-            'role' => ['required', 'in:user,admin'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'miles' => ['nullable', 'integer', 'min:0'],
-            'passport_series' => ['nullable', 'string', 'max:10'],
-            'passport_number' => ['nullable', 'string', 'max:20'],
-            'passport_issued_date' => ['nullable', 'date'],
-            'passport_issued_by' => ['nullable', 'string', 'max:255'],
-            'birth_date' => ['nullable', 'date'],
-            'citizenship' => ['nullable', 'string', 'max:100'],
-        ]);
+        $validated = $this->validateUserPayload($request);
 
         $validated['password'] = Hash::make($validated['password']);
         $validated['miles'] = $validated['miles'] ?? 0;
@@ -133,21 +117,7 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, User $user)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'surname' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $user->id],
-            'password' => ['nullable', 'string', 'min:8'],
-            'role' => ['required', 'in:user,admin'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'miles' => ['nullable', 'integer', 'min:0'],
-            'passport_series' => ['nullable', 'string', 'max:10'],
-            'passport_number' => ['nullable', 'string', 'max:20'],
-            'passport_issued_date' => ['nullable', 'date'],
-            'passport_issued_by' => ['nullable', 'string', 'max:255'],
-            'birth_date' => ['nullable', 'date'],
-            'citizenship' => ['nullable', 'string', 'max:100'],
-        ]);
+        $validated = $this->validateUserPayload($request, $user);
 
         if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
@@ -162,6 +132,27 @@ class AdminController extends Controller
         $user->update($validated);
 
         return back()->with('success', "Данные пользователя {$user->name} {$user->surname} успешно обновлены!");
+    }
+
+    private function validateUserPayload(Request $request, ?User $user = null): array
+    {
+        $emailUnique = 'unique:users,email' . ($user ? ',' . $user->id : '');
+
+        return $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:100'],
+            'surname' => ['required', 'string', 'min:2', 'max:100'],
+            'email' => ['required', 'string', 'email', 'max:255', $emailUnique],
+            'password' => [$user ? 'nullable' : 'required', 'string', 'min:8', 'max:255'],
+            'role' => ['required', 'in:user,admin'],
+            'phone' => ['nullable', 'string', 'max:30'],
+            'miles' => ['nullable', 'integer', 'min:0', 'max:10000000'],
+            'passport_series' => ['nullable', 'string', 'max:10'],
+            'passport_number' => ['nullable', 'string', 'max:20'],
+            'passport_issued_date' => ['nullable', 'date'],
+            'passport_issued_by' => ['nullable', 'string', 'max:255'],
+            'birth_date' => ['nullable', 'date'],
+            'citizenship' => ['nullable', 'string', 'max:100'],
+        ]);
     }
 
     public function toggleUserRole(User $user)

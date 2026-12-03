@@ -13,6 +13,7 @@
         <section class="admin-hero">
             <div>
                 <div class="admin-badge-row">
+                    <span class="admin-pill-tag">AETHER ADMIN</span>
                     <span class="admin-access-label">Уровень доступа: Администратор</span>
                 </div>
                 <h1 class="admin-hero-title">Управление рейсами и центр полётов</h1>
@@ -73,7 +74,7 @@
                             <th class="th-nowrap">Тариф</th>
                             <th class="th-nowrap">Кресла / Брони</th>
                             <th class="th-nowrap">Статус рейса</th>
-                            <th class="th-action-r">Действие (Функция 12)</th>
+                            <th class="th-action-r">Действие</th>
                         </tr>
                     </thead>
                     <tbody id="adminFlightsTableBody">
@@ -352,22 +353,22 @@
                 <div class="modal-grid-two">
                     <div class="form-group">
                         <label class="form-label modal-field-label">Имя *</label>
-                        <input type="text" name="name" class="form-control" required placeholder="Иван">
+                        <input type="text" name="name" class="form-control" required minlength="2" maxlength="100" placeholder="Иван">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Фамилия *</label>
-                        <input type="text" name="surname" class="form-control" required placeholder="Иванов">
+                        <input type="text" name="surname" class="form-control" required minlength="2" maxlength="100" placeholder="Иванов">
                     </div>
                 </div>
 
                 <div class="modal-grid-two">
                     <div class="form-group">
                         <label class="form-label modal-field-label">Электронная почта *</label>
-                        <input type="email" name="email" class="form-control" required placeholder="user@example.com">
+                        <input type="email" name="email" class="form-control" required maxlength="255" placeholder="user@example.com">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Пароль (мин. 8 символов) *</label>
-                        <input type="password" name="password" class="form-control" required minlength="8" placeholder="••••••••">
+                        <input type="password" name="password" class="form-control" required minlength="8" maxlength="255" placeholder="••••••••">
                     </div>
                 </div>
 
@@ -381,11 +382,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Телефон</label>
-                        <input type="text" name="phone" class="form-control" placeholder="+7 999 000-00-00">
+                        <input type="tel" name="phone" class="form-control" maxlength="30" placeholder="+7 999 000-00-00">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Стартовые мили</label>
-                        <input type="number" name="miles" class="form-control" value="1000" min="0" placeholder="1000">
+                        <input type="number" name="miles" class="form-control" value="1000" min="0" max="10000000" placeholder="1000">
                     </div>
                 </div>
             </div>
@@ -412,22 +413,22 @@
                 <div class="modal-grid-two">
                     <div class="form-group">
                         <label class="form-label modal-field-label">Имя *</label>
-                        <input type="text" name="name" id="editUserName" class="form-control" required>
+                        <input type="text" name="name" id="editUserName" class="form-control" required minlength="2" maxlength="100">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Фамилия *</label>
-                        <input type="text" name="surname" id="editUserSurname" class="form-control" required>
+                        <input type="text" name="surname" id="editUserSurname" class="form-control" required minlength="2" maxlength="100">
                     </div>
                 </div>
 
                 <div class="modal-grid-two">
                     <div class="form-group">
                         <label class="form-label modal-field-label">Электронная почта *</label>
-                        <input type="email" name="email" id="editUserEmail" class="form-control" required>
+                        <input type="email" name="email" id="editUserEmail" class="form-control" required maxlength="255">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Новый пароль</label>
-                        <input type="password" name="password" class="form-control" minlength="8" placeholder="Оставьте пустым, если не меняется">
+                        <input type="password" name="password" class="form-control" minlength="8" maxlength="255" placeholder="Оставьте пустым, если не меняется">
                     </div>
                 </div>
 
@@ -441,11 +442,11 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Телефон</label>
-                        <input type="text" name="phone" id="editUserPhone" class="form-control" placeholder="+7 999 000-00-00">
+                        <input type="tel" name="phone" id="editUserPhone" class="form-control" maxlength="30" placeholder="+7 999 000-00-00">
                     </div>
                     <div class="form-group">
                         <label class="form-label modal-field-label">Баланс миль</label>
-                        <input type="number" name="miles" id="editUserMiles" class="form-control" min="0">
+                        <input type="number" name="miles" id="editUserMiles" class="form-control" min="0" max="10000000">
                     </div>
                 </div>
             </div>
@@ -460,39 +461,22 @@
 
 @section('scripts')
 <script>
-    function filterFlightRows(status, btnElem) {
-        document.querySelectorAll('.admin-section-header .admin-filter-tabs button').forEach(b => {
-            if (b.closest('.admin-section-header') === btnElem.closest('.admin-section-header')) {
-                b.classList.remove('active');
-            }
-        });
+    function filterTableRows(rowSelector, attrName, value, btnElem) {
+        btnElem.parentElement.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
         btnElem.classList.add('active');
 
-        const rows = document.querySelectorAll('.flight-data-row');
-        rows.forEach(row => {
-            const rowStatus = row.getAttribute('data-status');
-            if (status === 'all' || rowStatus === status) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+        document.querySelectorAll(rowSelector).forEach(row => {
+            const matches = value === 'all' || row.getAttribute(attrName) === value;
+            row.classList.toggle('is-hidden', !matches);
         });
     }
 
-    function filterUserRows(role, btnElem) {
-        const parentTabs = btnElem.parentElement;
-        parentTabs.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
-        btnElem.classList.add('active');
+    function filterFlightRows(status, btnElem) {
+        filterTableRows('.flight-data-row', 'data-status', status, btnElem);
+    }
 
-        const rows = document.querySelectorAll('.user-data-row');
-        rows.forEach(row => {
-            const userRole = row.getAttribute('data-role');
-            if (role === 'all' || userRole === role) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
+    function filterUserRows(role, btnElem) {
+        filterTableRows('.user-data-row', 'data-role', role, btnElem);
     }
 
     function openCreateUserModal() {

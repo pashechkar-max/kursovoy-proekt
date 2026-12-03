@@ -268,7 +268,7 @@
                     <div class="passport-form-grid">
                         <div class="form-group">
                             <label class="form-label required" for="passName">Имя</label>
-                            <input type="text" id="passName" name="name" class="form-control @error('name') input-error @enderror" value="{{ old('name', $user->name) }}" required>
+                            <input type="text" id="passName" name="name" minlength="2" maxlength="100" class="form-control @error('name') input-error @enderror" value="{{ old('name', $user->name) }}" required>
                             @error('name')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -277,7 +277,7 @@
 
                         <div class="form-group">
                             <label class="form-label required" for="passSurname">Фамилия</label>
-                            <input type="text" id="passSurname" name="surname" class="form-control @error('surname') input-error @enderror" value="{{ old('surname', $user->surname) }}" required>
+                            <input type="text" id="passSurname" name="surname" minlength="2" maxlength="100" class="form-control @error('surname') input-error @enderror" value="{{ old('surname', $user->surname) }}" required>
                             @error('surname')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -286,12 +286,12 @@
 
                         <div class="form-group">
                             <label class="form-label" for="passEmail">Электронная почта (логин)</label>
-                            <input type="email" id="passEmail" class="form-control form-control-disabled" value="{{ $user->email }}" disabled>
+                            <input type="email" id="passEmail" maxlength="255" class="form-control form-control-disabled" value="{{ $user->email }}" disabled>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="passPhone">Номер телефона</label>
-                            <input type="tel" id="passPhone" name="phone" class="form-control @error('phone') input-error @enderror" value="{{ old('phone', $user->phone) }}" placeholder="+7 (999) 000-00-00">
+                            <input type="tel" id="passPhone" name="phone" maxlength="30" class="form-control @error('phone') input-error @enderror" value="{{ old('phone', $user->phone) }}" placeholder="+7 (999) 000-00-00">
                             @error('phone')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -308,7 +308,7 @@
 
                         <div class="form-group">
                             <label class="form-label" for="passCitizenship">Гражданство</label>
-                            <input type="text" id="passCitizenship" name="citizenship" class="form-control @error('citizenship') input-error @enderror" value="{{ old('citizenship', $user->citizenship ?? 'Российская Федерация') }}">
+                            <input type="text" id="passCitizenship" name="citizenship" maxlength="100" class="form-control @error('citizenship') input-error @enderror" value="{{ old('citizenship', $user->citizenship ?? 'Российская Федерация') }}">
                             @error('citizenship')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -316,7 +316,7 @@
 
                         <div class="form-group">
                             <label class="form-label required" for="passSeries">Серия паспорта (4 цифры)</label>
-                            <input type="text" id="passSeries" name="passport_series" maxlength="4" class="form-control @error('passport_series') input-error @enderror" value="{{ old('passport_series', $user->passport_series) }}" placeholder="6914" required>
+                            <input type="text" id="passSeries" name="passport_series" minlength="4" maxlength="4" class="form-control @error('passport_series') input-error @enderror" value="{{ old('passport_series', $user->passport_series) }}" placeholder="6914" required>
                             @error('passport_series')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -325,7 +325,7 @@
 
                         <div class="form-group">
                             <label class="form-label required" for="passNum">Номер паспорта (6 цифр)</label>
-                            <input type="text" id="passNum" name="passport_number" maxlength="6" class="form-control @error('passport_number') input-error @enderror" value="{{ old('passport_number', $user->passport_number) }}" placeholder="482010" required>
+                            <input type="text" id="passNum" name="passport_number" minlength="6" maxlength="6" class="form-control @error('passport_number') input-error @enderror" value="{{ old('passport_number', $user->passport_number) }}" placeholder="482010" required>
                             @error('passport_number')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror
@@ -342,7 +342,7 @@
 
                         <div class="form-group">
                             <label class="form-label required" for="passIssuer">Кем выдан паспорт</label>
-                            <input type="text" id="passIssuer" name="passport_issued_by" class="form-control @error('passport_issued_by') input-error @enderror" value="{{ old('passport_issued_by', $user->passport_issued_by) }}" placeholder="ГУ МВД по Томской области" required>
+                            <input type="text" id="passIssuer" name="passport_issued_by" minlength="3" maxlength="255" class="form-control @error('passport_issued_by') input-error @enderror" value="{{ old('passport_issued_by', $user->passport_issued_by) }}" placeholder="ГУ МВД по Томской области" required>
                             @error('passport_issued_by')
                                 <span class="field-validation-error">{{ $message }}</span>
                             @enderror

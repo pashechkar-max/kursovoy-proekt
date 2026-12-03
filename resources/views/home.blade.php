@@ -43,7 +43,7 @@
                     <form class="search-console-grid" action="{{ route('flights.index') }}" method="GET">
                         <div class="search-field-box">
                             <label for="fromCity">Откуда</label>
-                            <input type="text" id="fromCity" name="from" placeholder="Город вылета" value="Новосибирск" list="departureList" required>
+                            <input type="text" id="fromCity" name="from" placeholder="Город вылета" value="Новосибирск" list="departureList" maxlength="100" required>
                             <datalist id="departureList">
                                 @foreach($departureCities as $dCity)
                                     <option value="{{ $dCity }}"></option>
@@ -53,7 +53,7 @@
 
                         <div class="search-field-box">
                             <label for="toCity">Куда</label>
-                            <input type="text" id="toCity" name="to" placeholder="Город прилета" value="Сочи" list="arrivalList" required>
+                            <input type="text" id="toCity" name="to" placeholder="Город прилета" value="Сочи" list="arrivalList" maxlength="100" required>
                             <datalist id="arrivalList">
                                 @foreach($arrivalCities as $aCity)
                                     <option value="{{ $aCity }}"></option>
@@ -236,7 +236,7 @@
                 </div>
 
                 <form class="newsletter-form-row" onsubmit="event.preventDefault(); alert('Вы успешно подписались на закрытые тарифы Aether Airways!');">
-                    <input type="email" placeholder="Введите ваш email" required>
+                    <input type="email" placeholder="Введите ваш email" maxlength="255" required>
                     <button type="submit" class="btn btn-primary btn-md">Подписаться</button>
                 </form>
             </div>
