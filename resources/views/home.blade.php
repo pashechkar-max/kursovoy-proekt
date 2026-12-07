@@ -229,7 +229,7 @@
                 <p class="newsletter-desc">Подпишитесь на уведомления о спецпредложениях, начислении бонусных миль и открытии новых маршрутов.</p>
 
                 <div class="newsletter-filter-chips">
-                    <button type="button" class="newsletter-chip active">✓ Все обновления</button>
+                    <button type="button" class="newsletter-chip active">Все обновления</button>
                     <button type="button" class="newsletter-chip">Спецпредложения</button>
                     <button type="button" class="newsletter-chip">Бонусные мили</button>
                     <button type="button" class="newsletter-chip">Перевозка питомцев</button>

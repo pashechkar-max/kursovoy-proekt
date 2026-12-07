@@ -10,43 +10,6 @@
 <main class="page-wrapper admin-main-wrap">
     <div class="container">
 
-        <section class="admin-hero">
-            <div>
-                <div class="admin-badge-row">
-                    <span class="admin-pill-tag">AETHER ADMIN</span>
-                    <span class="admin-access-label">Уровень доступа: Администратор</span>
-                </div>
-                <h1 class="admin-hero-title">Управление рейсами и центр полётов</h1>
-                <p class="admin-hero-desc">
-                    Управление рейсами, контроль расписания, фиксация статусов, автоматическое начисление бонусных миль пассажирам и полное администрирование пользователей.
-                </p>
-                <div class="admin-actions-bar">
-                    <a href="#usersSection" class="btn btn-secondary btn-sm">Пользователи</a>
-                    <a href="{{ route('flights.index') }}" class="btn btn-secondary btn-sm" target="_blank">Витрина рейсов</a>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="openThemeModal()">Палитра оформления</button>
-                </div>
-            </div>
-
-            <div class="admin-hero-stats">
-                <div class="admin-stat-card">
-                    <span class="admin-stat-val highlight">{{ $stats['total_users'] }}</span>
-                    <span class="admin-stat-label">Пользователей</span>
-                </div>
-                <div class="admin-stat-card">
-                    <span class="admin-stat-val">{{ $stats['total_flights'] }}</span>
-                    <span class="admin-stat-label">Всего рейсов</span>
-                </div>
-                <div class="admin-stat-card">
-                    <span class="admin-stat-val admin-stat-emerald">{{ $stats['active_bookings'] }}</span>
-                    <span class="admin-stat-label">Активных броней</span>
-                </div>
-                <div class="admin-stat-card">
-                    <span class="admin-stat-val admin-stat-indigo">{{ $stats['completed_bookings'] }}</span>
-                    <span class="admin-stat-label">Завершено</span>
-                </div>
-            </div>
-        </section>
-
         <section class="admin-card-section">
             <div class="admin-section-header">
                 <div>
@@ -57,9 +20,9 @@
                 </div>
 
                 <div class="admin-filter-tabs">
-                    <button type="button" class="admin-tab-btn active" onclick="filterFlightRows('all', this)">Все рейсы ({{ $flights->count() }})</button>
-                    <button type="button" class="admin-tab-btn" onclick="filterFlightRows('scheduled', this)">Запланированные ({{ $flights->where('status', 'scheduled')->count() }})</button>
-                    <button type="button" class="admin-tab-btn" onclick="filterFlightRows('completed', this)">Завершённые ({{ $flights->where('status', 'completed')->count() }})</button>
+                    <button type="button" class="admin-tab-btn active" onclick="filterFlightRows('all', this)">Все рейсы</button>
+                    <button type="button" class="admin-tab-btn" onclick="filterFlightRows('scheduled', this)">Запланированные</button>
+                    <button type="button" class="admin-tab-btn" onclick="filterFlightRows('completed', this)">Завершённые</button>
                 </div>
             </div>
 
@@ -151,9 +114,9 @@
 
                 <div class="users-header-right">
                     <div class="admin-filter-tabs">
-                        <button type="button" class="admin-tab-btn active" onclick="filterUserRows('all', this)">Все ({{ $users->count() }})</button>
-                        <button type="button" class="admin-tab-btn" onclick="filterUserRows('admin', this)">Администраторы ({{ $users->where('role', 'admin')->count() }})</button>
-                        <button type="button" class="admin-tab-btn" onclick="filterUserRows('user', this)">Пассажиры ({{ $users->where('role', 'user')->count() }})</button>
+                        <button type="button" class="admin-tab-btn active" onclick="filterUserRows('all', this)">Все</button>
+                        <button type="button" class="admin-tab-btn" onclick="filterUserRows('admin', this)">Администраторы</button>
+                        <button type="button" class="admin-tab-btn" onclick="filterUserRows('user', this)">Пассажиры</button>
                     </div>
                     <button type="button" class="btn btn-primary btn-sm" onclick="openCreateUserModal()">
                         Создать пользователя

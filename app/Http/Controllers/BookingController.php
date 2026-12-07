@@ -23,14 +23,14 @@ class BookingController extends Controller
 
         if (!Auth::check()) {
             return redirect()->route('login')
-                ->with('error', 'Для оформления бронирования необходимо войти в систему или зарегистрироваться.');
+                ->with('error', 'Для бронирования нужно войти в аккаунт.');
         }
 
         $user = Auth::user();
 
         if (!$user->hasCompletePassport()) {
             return redirect()->route('profile', ['tab' => 'tabPassport'])
-                ->with('error', 'Перед созданием бронирования необходимо заполнить паспортные данные в личном кабинете.');
+                ->with('error', 'Сначала заполните паспортные данные в личном кабинете.');
         }
 
         $hasPet = $request->boolean('has_pet');
@@ -55,7 +55,7 @@ class BookingController extends Controller
         $seat = Seat::findOrFail($validated['seat_id']);
 
         if ($seat->flight_id !== $flight->id) {
-            return back()->with('error', 'Выбранное место не принадлежит данному рейсу.');
+            return back()->with('error', 'Это место не относится к выбранному рейсу.');
         }
 
         if ($hasPet) {
@@ -63,28 +63,28 @@ class BookingController extends Controller
             $weight = (float)$validated['pet_weight'];
 
             if ($transportType === 'cabin' && $weight > 8.0) {
-                return back()->withInput()->with('error', 'Для перевозки питомца в салоне под креслом вес с переноской не должен превышать 8 кг.');
+                return back()->withInput()->with('error', 'Для перевозки в салоне вес с переноской должен быть не больше 8 кг.');
             }
 
             if ($transportType === 'seat' && $weight > 15.0) {
-                return back()->withInput()->with('error', 'Для размещения питомца на отдельном кресле вес контейнера не должен превышать 15 кг.');
+                return back()->withInput()->with('error', 'Для отдельного кресла вес контейнера должен быть не больше 15 кг.');
             }
 
             $seatRow = (int)preg_replace('/\D/', '', $seat->seat_number);
             if (in_array($seatRow, [7, 8])) {
-                return back()->withInput()->with('error', 'По правилам авиационной безопасности размещение пассажиров с животными в рядах у аварийного выхода (ряды 7-8) строго запрещено.');
+                return back()->withInput()->with('error', 'С животными нельзя выбрать места у аварийного выхода (7-8 ряд).');
             }
 
             if ($transportType === 'seat') {
                 $seatLetter = strtoupper(preg_replace('/[^a-zA-Z]/', '', $seat->seat_number));
                 if (!in_array($seatLetter, ['A', 'D', 'F'])) {
-                    return back()->withInput()->with('error', 'При перевозке питомца на отдельном кресле разрешены только места у иллюминатора (A, D или F).');
+                    return back()->withInput()->with('error', 'Для питомца на отдельном кресле подходят только места у окна (A, D или F).');
                 }
             }
         }
 
         if ($flight->status !== 'scheduled' || $flight->departure_time <= now()) {
-            return back()->with('error', 'Данный рейс недоступен для бронирования.');
+            return back()->with('error', 'Этот рейс уже недоступен для бронирования.');
         }
 
         return DB::transaction(function () use ($user, $flight, $seat, $hasPet, $validated) {
@@ -96,7 +96,7 @@ class BookingController extends Controller
                 ->exists();
 
             if ($isOccupied) {
-                return back()->with('error', 'Выбранное место уже занято другим пассажиром. Пожалуйста, выберите другое место.');
+                return back()->with('error', 'Это место уже занято, выберите другое.');
             }
 
             if ($hasPet) {
@@ -104,12 +104,12 @@ class BookingController extends Controller
                 if (in_array($transportType, ['cabin', 'seat'])) {
                     $cabinLimit = $flight->pet_cabin_quota ?? 4;
                     if ($flight->availablePetCabinQuota() <= 0) {
-                        return back()->with('error', "Квота на перевозку животных в салоне на данном рейсе исчерпана (максимум {$cabinLimit} животных).");
+                        return back()->with('error', "Места для животных в салоне закончились (максимум {$cabinLimit}).");
                     }
                 } elseif ($transportType === 'hold') {
                     $holdLimit = $flight->pet_hold_quota ?? 3;
                     if ($flight->availablePetHoldQuota() <= 0) {
-                        return back()->with('error', "Квота на перевозку животных в багажном отсеке на данном рейсе исчерпана (максимум {$holdLimit} клеток).");
+                        return back()->with('error', "Места для животных в багаже закончились (максимум {$holdLimit}).");
                     }
                 }
             }
@@ -174,8 +174,8 @@ class BookingController extends Controller
             }
 
             $successMsg = $hasPet
-                ? "Бронирование {$booking->booking_number} с питомцем ({$validated['pet_name']}) успешно создано! Тариф зафиксирован на 24 часа."
-                : "Бронирование {$booking->booking_number} успешно создано! Тариф зафиксирован на 24 часа.";
+                ? "Бронь {$booking->booking_number} с питомцем ({$validated['pet_name']}) создана! Цена зафиксирована на 24 часа."
+                : "Бронь {$booking->booking_number} создана! Цена зафиксирована на 24 часа.";
 
             return redirect()->route('profile')->with('success', $successMsg);
         });
@@ -191,11 +191,11 @@ class BookingController extends Controller
 
         $booking->syncExpiredStatus();
         if ($booking->status !== 'active' || $booking->expires_at <= now()) {
-            return back()->with('error', 'Апгрейд возможен только для активных бронирований с не истекшим сроком.');
+            return back()->with('error', 'Повысить класс можно только для активной брони.');
         }
 
         if ($booking->booking_class !== 'economy') {
-            return back()->with('error', 'Апгрейд возможен только для бронирований эконом-класса.');
+            return back()->with('error', 'Апгрейд доступен только для эконом-класса.');
         }
 
         $upgradeCost = 2000;
@@ -216,7 +216,7 @@ class BookingController extends Controller
             ->first();
 
         if (!$comfortSeat) {
-            return back()->with('error', 'К сожалению, на данном рейсе больше нет свободных мест класса Комфорт.');
+            return back()->with('error', 'Свободных мест в классе Комфорт на этом рейсе уже нет.');
         }
 
         DB::transaction(function () use ($user, $booking, $comfortSeat, $upgradeCost) {
@@ -237,7 +237,7 @@ class BookingController extends Controller
             ]);
         });
 
-        return back()->with('success', "Класс бронирования повышен до Комфорт! Место изменено на {$comfortSeat->seat_number}. Списано {$upgradeCost} миль.");
+        return back()->with('success', "Класс повышен до Комфорт! Новое место: {$comfortSeat->seat_number}, списано {$upgradeCost} миль.");
     }
 
     public function extend(Booking $booking)
@@ -250,17 +250,17 @@ class BookingController extends Controller
 
         $booking->syncExpiredStatus();
         if ($booking->status !== 'active' || $booking->expires_at <= now()) {
-            return back()->with('error', 'Продление возможно только для активного бронирования, срок которого еще не истек.');
+            return back()->with('error', 'Продлить можно только активную бронь.');
         }
 
         if ($booking->extension_count >= 1) {
-            return back()->with('error', 'Данное бронирование уже было продлено максимально допустимое число раз (1/1).');
+            return back()->with('error', 'Эту бронь уже продлевали (доступно только 1 продление).');
         }
 
         $extensionCost = 500;
 
         if ($user->miles < $extensionCost) {
-            return back()->with('error', "Недостаточно бонусных миль. Стоимость продления: {$extensionCost} миль, ваш баланс: {$user->miles}.");
+            return back()->with('error', "Не хватает миль. Нужно {$extensionCost}, у вас {$user->miles}.");
         }
 
         DB::transaction(function () use ($user, $booking, $extensionCost) {
@@ -282,7 +282,7 @@ class BookingController extends Controller
             ]);
         });
 
-        return back()->with('success', "Бронирование успешно продлено на 24 часа! Списано {$extensionCost} миль.");
+        return back()->with('success', "Бронь продлена на 24 часа! Списано {$extensionCost} миль.");
     }
 
     public function cancel(Booking $booking)
@@ -295,14 +295,14 @@ class BookingController extends Controller
 
         $booking->syncExpiredStatus();
         if ($booking->status !== 'active') {
-            return back()->with('error', 'Отменить можно только активное бронирование.');
+            return back()->with('error', 'Отменить можно только активную бронь.');
         }
 
         $booking->update([
             'status' => 'cancelled',
         ]);
 
-        return back()->with('success', "Бронирование {$booking->booking_number} успешно отменено. Место освобождено для других пассажиров.");
+        return back()->with('success', "Бронь {$booking->booking_number} отменена.");
     }
 
     public function downloadReceipt(Booking $booking)
