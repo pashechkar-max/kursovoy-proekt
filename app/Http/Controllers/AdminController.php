@@ -35,7 +35,7 @@ class AdminController extends Controller
     public function completeFlight(Flight $flight)
     {
         if ($flight->status === 'completed') {
-            return back()->with('info', 'Данный рейс уже имеет статус «Завершён».');
+            return back()->with('info', 'Этот рейс уже завершён.');
         }
 
         DB::transaction(function () use ($flight) {
@@ -68,7 +68,7 @@ class AdminController extends Controller
                         'booking_id' => $booking->id,
                         'type' => 'flight',
                         'amount' => $earnedMiles,
-                        'description' => "Начисление бонусных миль за совершённый рейс {$flight->flight_number} ({$flight->departure_city} — {$flight->arrival_city})",
+                        'description' => "Бонусные мили за рейс {$flight->flight_number} ({$flight->departure_city} - {$flight->arrival_city})",
                     ]);
 
                     $accruedCount++;
@@ -76,7 +76,7 @@ class AdminController extends Controller
             }
         });
 
-        return back()->with('success', "Рейс {$flight->flight_number} успешно завершён! Пассажирам активных бронирований начислены бонусные мили.");
+        return back()->with('success', "Рейс {$flight->flight_number} завершён, мили пассажирам начислены.");
     }
 
     public function updateFlightStatus(Request $request, Flight $flight)
@@ -91,7 +91,7 @@ class AdminController extends Controller
 
         $flight->update(['status' => $validated['status']]);
 
-        return back()->with('success', "Статус рейса {$flight->flight_number} изменен на: {$validated['status']}");
+        return back()->with('success', "Статус рейса {$flight->flight_number} изменён на {$validated['status']}.");
     }
 
     public function storeUser(Request $request)
@@ -112,7 +112,7 @@ class AdminController extends Controller
             ]);
         }
 
-        return back()->with('success', "Пользователь {$user->name} {$user->surname} успешно создан!");
+        return back()->with('success', "Пользователь {$user->name} {$user->surname} создан.");
     }
 
     public function updateUser(Request $request, User $user)
@@ -126,12 +126,12 @@ class AdminController extends Controller
         }
 
         if ($user->id === auth()->id() && $validated['role'] !== 'admin') {
-            return back()->with('error', 'Вы не можете снять права администратора со своей активной учётной записи.');
+            return back()->with('error', 'Нельзя снять права админа со своего аккаунта.');
         }
 
         $user->update($validated);
 
-        return back()->with('success', "Данные пользователя {$user->name} {$user->surname} успешно обновлены!");
+        return back()->with('success', "Данные пользователя {$user->name} {$user->surname} обновлены.");
     }
 
     private function validateUserPayload(Request $request, ?User $user = null): array
@@ -158,7 +158,7 @@ class AdminController extends Controller
     public function toggleUserRole(User $user)
     {
         if ($user->id === auth()->id()) {
-            return back()->with('error', 'Вы не можете изменить свою собственную роль администратора.');
+            return back()->with('error', 'Нельзя изменить свою роль.');
         }
 
         $newRole = $user->role === 'admin' ? 'user' : 'admin';
@@ -171,7 +171,7 @@ class AdminController extends Controller
     public function destroyUser(User $user)
     {
         if ($user->id === auth()->id()) {
-            return back()->with('error', 'Вы не можете удалить свою собственную учётную запись.');
+            return back()->with('error', 'Нельзя удалить свой аккаунт.');
         }
 
         $userName = "{$user->name} {$user->surname}";
@@ -186,7 +186,7 @@ class AdminController extends Controller
             $user->delete();
         });
 
-        return back()->with('success', "Пользователь {$userName} успешно удалён!");
+        return back()->with('success', "Пользователь {$userName} удалён.");
     }
 }
 

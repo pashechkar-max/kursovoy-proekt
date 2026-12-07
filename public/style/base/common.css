@@ -865,8 +865,7 @@ a {
 }
 
 .header-nav-link.admin-link {
-    color: var(--primary-accent, #6366f1);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .header-logout-form {
@@ -876,8 +875,7 @@ a {
 }
 
 .mobile-admin-link {
-    color: #4f46e5;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .mobile-logout-form {
@@ -894,7 +892,7 @@ a {
 }
 
 .footer-admin-link {
-    color: #6366f1;
+    color: inherit;
 }
 
 @keyframes agSlideUp {

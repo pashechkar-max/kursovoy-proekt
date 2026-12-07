@@ -735,7 +735,8 @@
 }
 
 .btn-admin-shortcut {
-    background: #4f46e5;
+    background: var(--primary-accent, #111827);
+    color: #ffffff;
 }
 
 .profile-logout-form {
@@ -771,20 +772,20 @@
 }
 
 .detail-value-accent {
-    color: var(--primary-accent, #6366f1);
+    color: var(--primary-accent, #111827);
     font-weight: 700;
 }
 
 .detail-pet-box {
     grid-column: 1 / -1;
-    background: rgba(99, 102, 241, 0.05);
+    background: rgba(17, 24, 39, 0.04);
     padding: 10px 14px;
     border-radius: 8px;
-    border: 1px solid rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(17, 24, 39, 0.12);
 }
 
 .detail-label-pet {
-    color: var(--primary-accent, #6366f1);
+    color: var(--primary-accent, #111827);
     font-weight: 600;
 }
 
